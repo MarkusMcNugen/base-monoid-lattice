@@ -1,0 +1,12 @@
+[package]
+name = "multi-base-hexagon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "The hexagon values of tools/multi_base (fat-thin, joint and the start-keyed family), for instances too large for the Python checkers"
+
+[[bin]]
+name = "multi-base-hexagon"
+path = "src/main.rs"
+
+[dependencies]
