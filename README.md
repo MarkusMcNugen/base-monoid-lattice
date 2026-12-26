@@ -74,7 +74,7 @@ The same structure reaches past one stream. The processors of a machine, the thr
 | A reading of one track is a reading of the combined base, so machinery sharing no letter with it cannot change it. | Proved. |
 | Agreement on every pair of tracks is one global agreement exactly when the sharing has no track cycle. | Proved. |
 | A joint question over one ordered input is an automaton with at most $2^k$ states, linear in the input. | Proved. |
-| The 6-cycles of width-$w$ relations have a value of size $O(w^2 N)$ and are counted in $O(w^2 N)$ time. | Proved. |
+| The 6-cycles of relations of width $w$ have a value of size $O(w^2 N)$ and are counted in $O(w^2 N)$ time. | Proved. |
 | For every $k$, the $k$-cycles have a value linear in $N$ at fixed width, and a family of width $2w$ needs $N w^{\lceil (k-2)/2 \rceil} / (4k)$. | Proved. |
 | A matching upper bound $O(N w^{\lceil (k-2)/2 \rceil})$. | Proved for $k \le 9$ and for $k = 10$ outside two classes; open beyond. |
 
