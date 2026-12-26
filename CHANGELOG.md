@@ -3,6 +3,22 @@
 What changed in each version. Each version ships as one commit on top of the version before it, so
 the commit log has one commit per version, and this file records what each version changed.
 
+## 0.2.0
+
+The documentation site is a manual.
+
+- Four parts, one base, several bases, collections and checking it, with a vocabulary and an FAQ.
+  Each result is stated precisely, worked on an example, given its proof idea, and tied to its Lean
+  theorems; the math is rendered with KaTeX.
+- New chapters: agreement across tracks, coupled tracks, geometry of tracks, joint readings as
+  automata, width and factorized values, short cycles, the hexagon, cycles of every length, and what
+  fails, with the candidate bounds R1 to R19 and the questions O1 to O6.
+- The scope is stated as data in general, ordered and unordered, with TREX's lenses and PS2Web's
+  processors as examples.
+- The proofs chapter shows how to audit the axioms behind all 18,033 theorems.
+- The pages' old addresses redirect to their new places.
+- The README is a front door to the manual, with the main results and their status.
+
 ## 0.1.0
 
 The first public release.
