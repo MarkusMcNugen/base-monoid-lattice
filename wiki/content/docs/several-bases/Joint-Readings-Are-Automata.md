@@ -82,7 +82,11 @@ states reachable after a prefix differ only in their placed relations: at most \
 ## Relation to known work
 
 Joint readings as automata are weighted automata, and their spans' values are transfer matrices, as
-in statistical physics and in the counting of automaton runs. Zielonka's asynchronous automata
+in statistical physics and in the counting of automaton runs. Weighted automata over trace monoids,
+where independent letters' values must agree in either order, are due to Droste and Gastin. Building
+an automaton's answers as a circuit of unions and products, and keeping them under updates with
+balanced decompositions, is the work of Amarilli, Bourhis, Jachiet and Mengel, of Losemann and
+Martens, and of Niewerth, which overlaps the Pyramid of joint readings. Zielonka's asynchronous automata
 compute finite-state questions over a trace monoid with local states, one per track. The point here
 is the contrast with collections: over one ordered input every pattern costs linear time, while over
 relations with no order the exponent of the input size depends on the pattern.

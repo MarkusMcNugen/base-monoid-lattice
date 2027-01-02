@@ -144,6 +144,7 @@ cut, and the count is read off it.
 
 The combined base is the trace monoid of Mazurkiewicz and of Cartier and Foata, and the projection
 lemma is its standard characterization. Consistent cuts are the consistent global states of
-distributed computing. Containment is the correspondence theorem of universal algebra applied to a
+distributed computing (Chandy and Lamport), where they are known to form a lattice (Mattern).
+Containment is the correspondence theorem of universal algebra applied to a
 track's projection. What is particular here is reading every stream of a system as a track of one
 base, so that the same cut law, Pyramid and router serve a single file and a whole machine.

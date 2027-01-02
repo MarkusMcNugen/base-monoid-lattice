@@ -87,3 +87,16 @@ Beeri, Fagin, Maier and Yannakakis, and Vorob'ev's theorem plays the same role f
 distributions. GYO reduction is due to Graham and to Yu and Özsoyoğlu. Those results concern
 relations and distributions. Here the objects are words, synchronized through shared letters, and
 the exact boundary is the track cycle, which acyclicity implies but does not equal.
+
+In hypergraph terms the track cycle is already known. It is a cycle in the sense of Brault-Baron's
+survey, and having none is his cycle-freedom. Fagin's pure cycle is the same shape one level up: three
+or more distinct sets in a cyclic order, each meeting exactly its two neighbors, and with nothing
+common to all three when there are three. The sets of tracks holding the letters of a track cycle
+form a pure cycle, and every pure cycle of such sets comes from a track cycle, so track cycles are the
+pure cycles of the dual hypergraph. The tracks themselves need not form one: the triangle with a
+letter in all three tracks has a track cycle, but its three tracks share that letter. Alpha
+acyclicity, the acyclicity GYO reduction tests, is cycle-freedom together with conformality: every
+set of letters that pairwise share a track lies in one track. So the gap between
+the two conditions is conformality. The four three-letter tracks on four letters are the survey's
+tetrahedron, cycle-free but not conformal. The theorem above says that for words, cycle-freedom alone
+decides whether agreement synchronizes.

@@ -193,7 +193,9 @@ N/m^2 -> rho in (0, 1), the width over m tends to
 2 sqrt(rho)/(1 + sqrt(rho)) (Lean `RandomWidthUniform.lean`:
 `tendsto_width_sqrt`, `tendsto_width`). The width is the last-passage
 value of the reflected relation's rows (`width_eq_lastL`). Its limit at
-density s^2 is 2 s/(1 + s) (`tendsto_prob`).
+density s^2 is 2 s/(1 + s) (`tendsto_prob`). This is Seppalainen's law
+for increasing sequences of independent points on the planar lattice
+(Ann. Appl. Probab. 7, 1997).
 
 | Result | Status |
 |---|---|
@@ -1066,7 +1068,16 @@ is counted in linear time. But 6-cycles are not counted in near-linear
 time unless triangle detection is. Width is a stronger condition than
 degeneracy, and it escapes that barrier. At bounded width the hexagon's
 value is linear in N, and 6-cycles are counted in O(w^2 N) time
-(Theorem W).
+(Theorem W). The same authors later made the barrier exact. On bounded-
+degeneracy graphs, homomorphisms of a pattern are counted in near-linear
+time exactly when its longest induced cycle has at most five vertices,
+under standard fine-grained conjectures (SODA 2021, arXiv 2010.08083).
+Bera, Gishboliner, Levanzov, Seshadhri and Shapira characterize the
+patterns whose copies are counted in linear time there (J. ACM 69(3),
+2022). Paul-Pena and Seshadhri extend the dichotomy to an infinite
+hierarchy of graph classes between bounded degeneracy and bounded
+expansion, where the deeper classes allow linear-time counting of
+patterns with longer induced cycles (arXiv 2311.09584).
 
 Linear time at fixed width also follows from general theory, though with
 no control of the constant:
@@ -1078,22 +1089,39 @@ no control of the constant:
 - Matrices without large mixed minors have bounded twin-width (Bonnet,
   Kim, Thomassé and Watrigant, Twin-width I, arXiv 2004.14789, after
   Guillemot and Marx).
-- By the width fact the six relations contain no K_{2w+1, 2w+1}, and
-  K_{t,t}-free classes of bounded twin-width have bounded expansion
-  (Twin-width II, arXiv 2006.09877).
+- Within one relation the anti-diagonal of a biclique is an antichain,
+  so its smaller side has at most w values, and a biclique of the six
+  relations splits into at most two such bicliques. So the six relations
+  contain no K_{2w+1, 2w+1}, and K_{t,t}-free classes of bounded
+  twin-width have bounded expansion (Twin-width II, arXiv 2006.09877).
+- A shorter route reaches bounded expansion without twin-width. Drawn on
+  six tracks in the domains' orders, with a color for each chain, the six
+  relations form a track layout with w edge colors, so they have a queue
+  layout with at most 5w queues (Dujmović, Pór and Wood, arXiv
+  cs/0407033, Lemma 14). Bounded queue number implies bounded expansion
+  (Nešetřil, Ossona de Mendez and Wood, arXiv 0902.3265).
 - On classes of bounded expansion, the answers to any first-order query,
   the hexagons among them, are counted in linear time and enumerated with
   constant delay after linear preprocessing (Kazana and Segoufin, arXiv
   1802.04613).
 
-No result found makes those constants polynomial in w: polynomial centered
-colorings are known for minor-closed and bounded-degree classes, not for
-these. The bounds here are polynomial: w^2 for the value (Theorem V)
+No result found makes those constants polynomial in w for hexagons or
+longer cycles: polynomial centered colorings are known for proper
+minor-closed classes (Pilipczuk and Siebertz, arXiv 1807.03683), not for
+these. The nearest is for triangles, counted
+in O(d^2 n + m) time given a contraction sequence of twin-width d (Kratsch,
+Nelles and Simon, arXiv 2202.06708). The bounds here are polynomial: w^2 for the value (Theorem V)
 and for counting time (Theorem W). Lower
 bounds on factorized representations of joins concern the exponent of N
 (Berkholz and Vinall-Smeeth, arXiv 2503.20438), not a width of the
 relations, and no work found prices a join by the Dilworth width of its
-relations.
+relations. The lower bound on the digit family (Lean `DigitBound.lean`)
+uses the rectangle method of knowledge compilation: the cycles split at
+one product subterm exchange their parts and so form a rectangle, as the
+satisfying assignments through one gate of a decomposable circuit do, and
+a circuit of size s gives a balanced cover by at most s rectangles (Bova,
+Capelli, Mengel and Slivovsky, IJCAI 2016, Theorems 1 and 6). Rigidity
+leaves one cycle in each rectangle.
 
 Partitions decided by thresholds are coarse versions of this order. Each
 one in `tools/multi_base/` fails on a width-2 instance (Lean
@@ -1151,16 +1179,37 @@ The checks behind every figure in this document are Python models in
 The several-base part is classical, as the one-base lattice is. The
 combined base is a trace monoid (Mazurkiewicz; Cartier and Foata),
 determined by its projections. Consistent cuts are the consistent global
-states of distributed computing. Local agreement implying global
+states of distributed computing (Chandy and Lamport), which form a lattice
+(Mattern). Local agreement implying global
 agreement on acyclic hypergraphs is the acyclic-schema theorem of Beeri,
-Fagin, Maier and Yannakakis, and Vorob'ev's theorem for marginals.
-Coupled tracks are the wreath products of Krohn and Rhodes. Zielonka's
+Fagin, Maier and Yannakakis, and Vorob'ev's theorem for marginals. A
+track cycle is a cycle in Brault-Baron's survey of hypergraph acyclicity
+(arXiv 1403.7076), and having none is his cycle-freedom. The sets of
+tracks holding its letters form a pure cycle in Fagin's sense (J. ACM 30,
+1983, page 520), sets each meeting exactly their two neighbors, so track
+cycles are the pure cycles of the dual hypergraph; the tracks themselves
+need not form one, as the triangle with a letter in all three tracks
+shows. Alpha acyclicity is
+cycle-freedom together with conformality, so the four three-letter tracks
+on four letters, cycle-free but not conformal, are that survey's
+tetrahedron. Coupled tracks are the semidirect products of Krohn and Rhodes. Zielonka's
 asynchronous automata compute finite-state joint questions with local
 states. Joint readings as automata are weighted automata and transfer
-matrices. The orderless costs are the fractional edge cover bound of
-Atserias, Grohe and Marx, with Yannakakis's algorithm in the acyclic
-case. Factorized values are the d-representations of Olteanu and
-Zavodny. Width is Dilworth's. The cube of subsystems is the data cube.
+matrices. Weighted automata over trace monoids, where independent
+letters' values must agree in either order, are due to Droste and
+Gastin. Building an automaton's answers as a circuit of unions and
+products, and keeping them under updates with balanced decompositions,
+is the work of Amarilli, Bourhis, Jachiet and Mengel, of Losemann and
+Martens, and of Niewerth, which overlaps the Pyramid of joint readings.
+The orderless costs are the fractional edge cover bound of Atserias,
+Grohe and Marx, with Yannakakis's algorithm in the acyclic case.
+Minesweeper (Ngo, Nguyen, Ré and Rudra) also prices joins on ordered,
+indexed data by their structure, through the size of a certificate
+rather than through width. Factorized values are the d-representations of Olteanu and
+Zavodny. Width is Dilworth's. In graph drawing it is the fixed-order
+case of the 2-track thickness of track layouts (Dujmovic, Por and Wood),
+whose layouts choose the track orders. The cube of subsystems is the data
+cube.
 What is new is their combination under the Cut law, the duality of
 readings and cut types on one cube, and the cost law split between
 ordered inputs and orderless collections.
@@ -1203,7 +1252,7 @@ Lemmas, theorems and corollaries:
   open entries, those fat at z, are at most 2 w^3 N + 2 w^2 N, through
   Lemma P's composite chains and Lemma B.
 - The width facts behind the general-theory route: no mixed minor of
-  order 24 w for the six relations, and no K_{2w,2w}.
+  order 24 w for the six relations, and no K_{2w,2w} inside one relation.
 - Corollary R, with O5's three bounded classes and its entries in cuts of
   two or more values. There are at most 2 |Z_b(x5)| per rest start and
   chain, so at most |Z_b(x5)| open contents with such a cut. Its single

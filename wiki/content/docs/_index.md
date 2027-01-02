@@ -49,6 +49,7 @@ and ends with how they relate to known work.
   {{< card link="checking/" title="Checking it" subtitle="Building the Lean proofs, auditing their axioms, and running the checkers behind the measured values." icon="document-text" >}}
   {{< card link="vocabulary/" title="Vocabulary" subtitle="Every term the manual uses, with its meaning." icon="book-open" >}}
   {{< card link="faq/" title="FAQ" subtitle="Short answers to common questions." icon="question-mark-circle" >}}
+  {{< card link="references/" title="References" subtitle="Every work the manual names, with its venue and a link, each checked against its own record." icon="book-open" >}}
 {{< /cards >}}
 
 ## What is proved

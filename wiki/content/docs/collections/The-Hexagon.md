@@ -173,18 +173,33 @@ proofs.
 
 Bera, Pashanasangi and Seshadhri find the break at six in time on graphs of bounded degeneracy:
 every pattern under six vertices is counted in linear time, and 6-cycles are not counted in
-near-linear time unless triangle detection is. Width is a stronger condition than degeneracy, and it
-escapes that barrier.
+near-linear time unless triangle detection is. The same authors later made the barrier exact: on
+bounded-degeneracy graphs, homomorphisms of a pattern are counted in near-linear time exactly when
+its longest induced cycle has at most five vertices, under standard fine-grained conjectures
+(SODA 2021). Bera, Gishboliner, Levanzov, Seshadhri and Shapira characterize the patterns whose
+copies are counted in linear time there (J. ACM 2022). Paul-Pena and Seshadhri extend the
+dichotomy to an infinite hierarchy of graph classes between bounded degeneracy and bounded
+expansion, where the deeper classes allow linear-time counting of patterns with longer induced
+cycles. Width is a stronger condition than degeneracy, and it escapes that barrier.
 
 Linear time at fixed width also follows from general theory, with no control of the constant. Read in
 its two domains' orders, a width-\(w\) relation's matrix is covered by \(w\) monotone paths, so the six
 relations have no mixed minor of order \(24 w\) and bounded twin-width (Bonnet, Kim, Thomassé and
-Watrigant, after Guillemot and Marx). They contain no \(K_{2w, 2w}\), so they have bounded expansion,
-and on classes of bounded expansion first-order queries are counted in linear time (Kazana and
-Segoufin). No result found makes those constants polynomial in \(w\). The bounds here are polynomial:
-\(w^2\) for the value and for counting time.
+Watrigant, after Guillemot and Marx). Within one relation the anti-diagonal of a biclique is an
+antichain, so its smaller side has at most \(w\) values. A biclique of the six relations splits into
+at most two such bicliques, so the six relations contain no \(K_{2w+1, 2w+1}\) and have bounded
+expansion (Twin-width II: Bonnet, Geniet, Kim, Thomassé and Watrigant). A shorter route reaches bounded
+expansion without twin-width. Drawn on six tracks in the domains' orders, with a color for each
+chain, the six relations form a track layout with \(w\) edge colors, so they have a queue layout
+with at most \(5 w\) queues (Dujmović, Pór and Wood, Lemma 14). Bounded queue number implies
+bounded expansion (Nešetřil, Ossona de Mendez and Wood). On classes of bounded expansion the
+answers to first-order queries are counted in linear time (Kazana and Segoufin). No result found
+makes those constants polynomial in \(w\) for hexagons or longer cycles. The nearest is for
+triangles: Kratsch, Nelles and Simon count them in \(O(d^2 n + m)\) time given a contraction sequence
+of twin-width \(d\). The bounds here are polynomial: \(w^2\) for the value and for counting time. Full
+entries for every work named here are on the [References](../../references/) page.
 
 | Width fact behind that route | Lean |
 |---|---|
 | The six relations have no mixed minor of order \(24 w\). | `WidthFacts.lean`, `no_mixed_minor_six`. |
-| There is no biclique \(K_{t,t}\) with \(t \ge 2 w\). | `WidthFacts.lean`, `card_biclique_lt`. |
+| One relation covered by \(w\) chains holds no biclique \(K_{t,t}\) with \(t \ge 2 w\). | `WidthFacts.lean`, `card_biclique_lt`. |

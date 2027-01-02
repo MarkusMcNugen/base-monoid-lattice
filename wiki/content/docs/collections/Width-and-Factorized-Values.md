@@ -114,8 +114,16 @@ families the number grows as \(N w^{k-2}\):
 ## Relation to known work
 
 The worst-case bound is the fractional edge cover bound of Atserias, Grohe and Marx, met by worst-case
-optimal joins. Factorized values are the d-representations of Olteanu and Závodný. Width is Dilworth's
-width of a relation under the product order; its limit on random relations is a last-passage
-percolation result. Lower bounds on factorized representations of joins, such as those of Berkholz and
-Vinall-Smeeth, concern the exponent of \(N\) over worst-case data. This part instead fixes the width of
-the relations and asks for the exact dependence on \(N\) and \(w\).
+optimal joins. Minesweeper (Ngo, Nguyen, Ré and Rudra) also prices joins on ordered, indexed data by
+their structure, through the size of a certificate rather than through width. Factorized values are the d-representations of Olteanu and Závodný. Width is Dilworth's
+width of a relation under the product order. Its limit on random relations, \(2\sqrt{\rho}/(1+\sqrt{\rho})\)
+at density \(\rho\), is Seppäläinen's law for increasing sequences of independent points on the planar
+lattice (Ann. Appl. Probab. 1997), a last-passage percolation result that the Lean library proves.
+Width is also a problem of graph drawing. Dujmović, Pór and Wood's track layouts show how to color
+the edges of a drawing on fixed-order tracks so that no two edges of one color cross. Drawn on two
+tracks in the domains' given orders, two tuples cross exactly when they are incomparable, so a color
+class is a monotone chain and the fewest colors is the width. Their 2-track thickness lets the layout
+choose the track orders, so it is at most the width. Lower bounds on factorized representations of
+joins, such as those of Berkholz and Vinall-Smeeth, concern the exponent of \(N\) over worst-case
+data. This part instead fixes the width of the relations and asks for the exact dependence on \(N\)
+and \(w\). Full entries for every work named here are on the [References](../../references/) page.

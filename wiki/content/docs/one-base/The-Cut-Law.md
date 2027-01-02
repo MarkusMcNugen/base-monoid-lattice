@@ -168,10 +168,11 @@ the reading determines. The next chapter orders readings by their kernels.
 
 ## Relation to known work
 
-Readings are the list homomorphisms of Bird and Meertens. Gibbons's third homomorphism theorem says
-when a function on lists is one: exactly when it can be computed both left to right and right to
-left. The transition construction is the standard way to make a finite
-automaton's run a monoid homomorphism into its transition monoid, and the carry monoid is the one
-behind parallel prefix adders. Stored summaries of this kind are the cached monoid annotations of
+Readings are the list homomorphisms of Bird and Meertens. The third homomorphism theorem,
+conjectured by Bird, proved by Meertens and published by Gibbons, says when a function on lists is
+one: exactly when it can be computed both left to right and right to left. The transition
+construction is the standard way to make a finite automaton's run a monoid homomorphism into its
+transition monoid, and the carry monoid is the one behind parallel prefix computation (Ladner and
+Fischer). Stored summaries of this kind are the cached monoid annotations of
 ropes, finger trees and segment trees. What this theory adds is taking the law as the one acceptance
 test for every computed summary, and building a whole system from what follows.

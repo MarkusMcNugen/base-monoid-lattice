@@ -163,5 +163,16 @@ Lower bounds on factorized representations of joins, the d-representations of Ol
 concern the exponent of \(N\) over worst-case data: Berkholz and Vinall-Smeeth show circuits of size
 \(N^{\Theta(\mathrm{tw})}\) for bounded arity. The bounds here fix the width of the relations instead,
 and find the size linear in \(N\) with the exponent of \(w\) exactly \(\lceil (k-2)/2 \rceil\), proved
-from below for every \(k\) and from above through \(k = 9\). No source found prices a join by the
-Dilworth width of its relations.
+from below for every \(k\) and from above through \(k = 9\). The lower bound uses the rectangle method
+of knowledge compilation: the cycles split at one product subterm can exchange their parts, so they
+form a rectangle, as the satisfying assignments through one gate of a decomposable circuit do, and a
+circuit of size \(s\) gives a balanced cover by at most \(s\) rectangles (Bova, Capelli, Mengel and
+Slivovsky, IJCAI 2016, Theorems 1 and 6). Rigidity leaves one cycle in each rectangle, so the value
+has a subterm per cycle. On bounded-degeneracy graphs, counting
+the homomorphisms of a pattern with an induced cycle of six or more vertices takes more than
+near-linear time under standard fine-grained conjectures (Bera, Pashanasangi and Seshadhri, SODA
+2021), so counting the homomorphisms of a \(k\)-cycle with \(k \ge 6\) is hard there. At each fixed
+width the value here is linear in \(N\) for every \(k\), and the number of cycles is read off it by
+adding and multiplying over its nodes. No source found prices a join by
+the Dilworth width of its relations. Full entries for every work named here are on the
+[References](../../references/) page.

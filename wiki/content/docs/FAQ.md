@@ -32,8 +32,16 @@ known theory through bounded twin-width, but with no control of the constants as
 The results here are explicit and polynomial in \(w\): a hexagon value of at most
 \(59 w^2 N + 18 w N\) per side, counting in \(O(w^2 N)\) time, and the exact exponent of \(w\) for
 \(k\)-cycles, from below for every \(k\) and from above through \(k = 9\). No source found bounds a
-join's factorized size or counting time by the Dilworth width of its relations. That a search found
-none is evidence, not proof; a specialist's reading would settle it.
+join's factorized size or counting time by the Dilworth width of its relations; that a search found
+none is evidence, not proof, and a specialist's reading would settle it. The closest precedents
+found are the fixed-order edge coloring of Dujmović, Pór and Wood's track layouts, which is the width
+problem itself; the degeneracy dichotomy of Bera, Pashanasangi and Seshadhri, which width escapes;
+and triangle counting in time polynomial in twin-width. Two tools used here already have names: a
+track cycle is a hypergraph cycle in the sense of Brault-Baron's survey of acyclicity, where having
+none is cycle-freedom, and the lower bound for
+cycles uses the rectangle method of knowledge compilation (Bova, Capelli, Mengel and Slivovsky). The
+[References](../references/) page lists
+every work the manual names.
 
 ### What is proved, and what is open?
 
